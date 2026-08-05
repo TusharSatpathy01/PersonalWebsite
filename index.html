@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Tushar | Python Developer & Backend Specialist Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0a0a0f',
+                        surface: '#12121c',
+                        surfaceBorder: '#27273d',
+                        neonPurple: '#a855f7',
+                        electricIndigo: '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-obsidian text-gray-200 font-sans relative selection:bg-neonPurple selection:text-white">
+
+    <!-- Interactive Particle Background Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-obsidian/80 backdrop-blur-md border-b border-surfaceBorder">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-wider text-white flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-neonPurple animate-pulse"></span>
+                SATPATHY<span class="text-neonPurple">.DEV</span>
+            </a>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-neonPurple transition-colors">About</a>
+                <a href="#experience" class="hover:text-neonPurple transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-neonPurple transition-colors">Skills</a>
+                <a href="#works" class="hover:text-neonPurple transition-colors">Works</a>
+                <a href="#certificates" class="hover:text-neonPurple transition-colors">Certificates</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-lg bg-neonPurple text-white font-semibold hover:bg-purple-600 transition-all shadow-lg shadow-purple-900/20">Let's Talk</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-xl focus:outline-none text-neonPurple cursor-pointer">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-surfaceBorder px-6 py-4 space-y-3">
+            <a href="#about" class="block hover:text-neonPurple">About</a>
+            <a href="#experience" class="block hover:text-neonPurple">Experience</a>
+            <a href="#skills" class="block hover:text-neonPurple">Skills</a>
+            <a href="#works" class="block hover:text-neonPurple">Works</a>
+            <a href="#certificates" class="block hover:text-neonPurple">Certificates</a>
+            <a href="#contact" class="block text-center py-2.5 rounded-lg bg-neonPurple text-white font-semibold">Let's Talk</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-surface border border-surfaceBorder text-neonPurple mb-6">
+                <i class="fa-solid fa-brain"></i> Analytical Software Developer & Problem Solver
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white">
+                Engineered <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-electricIndigo">Logic & Systems</span> with Precision.
+            </h1>
+            <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Junior Python Developer specializing in algorithm design, secure backend architecture, and high-performance server management.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#works" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-neonPurple hover:bg-purple-600 text-white font-semibold transition-all shadow-xl shadow-purple-900/30 flex items-center justify-center gap-2">
+                    Explore My Works <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-surface hover:bg-surfaceBorder border border-surfaceBorder font-semibold transition-all flex items-center justify-center gap-2">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+        <div class="pro-card p-8 sm:p-12 rounded-3xl">
+            <div class="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-10">
+                
+                <!-- PROFILE PHOTO / AVATAR SLOT -->
+                <div class="relative group shrink-0">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-neonPurple to-electricIndigo rounded-3xl blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
+                    <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-surface border border-surfaceBorder overflow-hidden flex items-center justify-center">
+                        <img src="Documents/FormalPicture.png" alt="Tushar Satpathy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80';">
+                    </div>
+                </div>
+
+                <!-- ABOUT CONTENT & SOCIALS -->
+                <div class="space-y-6 flex-1 text-center lg:text-left">
+                    <div>
+                        <span class="text-neonPurple text-xs font-bold uppercase tracking-widest block mb-2">Introduction</span>
+                        <h2 class="text-3xl font-bold text-white mb-3">Professional Profile</h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Junior Python Developer with hands-on backend experience building Node.js APIs and managing SQL databases. I have a solid foundation in core programming, understand Agile concepts, and use GitHub to manage my code. Through my internships at DRDO and GauravGo Games Technologies, I have gained practical experience designing project structures alongside senior scientists and managing scalable servers.
+                        </p>
+                    </div>
+
+                    <!-- EDUCATION MINI CARDS -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-left">
+                        <div class="p-3 rounded-xl bg-obsidian border border-surfaceBorder">
+                            <span class="block font-bold text-neonPurple mb-1">🎓 MCA (Master of Computer Applications)</span>
+                            <span class="text-gray-300">CV Raman Global University, Odisha</span>
+                            <span class="block text-gray-400 text-[11px] mt-0.5">Expected Graduation: 2027</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-obsidian border border-surfaceBorder">
+                            <span class="block font-bold text-neonPurple mb-1">🎓 BCA (Bachelor of Computer Applications)</span>
+                            <span class="text-gray-300">Fakir Mohan University, Odisha</span>
+                            <span class="block text-gray-400 text-[11px] mt-0.5">Graduated: 2025</span>
+                        </div>
+                    </div>
+
+                    <!-- SOCIAL LINKS & RESUME BUTTON -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-between gap-4 pt-4 border-t border-surfaceBorder">
+                        <div class="flex items-center gap-3">
+                            <a href="https://linkedin.com/in/tusharsatpathy" target="_blank" class="w-10 h-10 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-gray-300 hover:text-white hover:border-neonPurple hover:scale-110 transition-all shadow-md" title="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/TusharSatpathy01" target="_blank" class="w-10 h-10 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-gray-300 hover:text-white hover:border-neonPurple hover:scale-110 transition-all shadow-md" title="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://x.com/satpathy_01" target="_blank" class="w-10 h-10 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-gray-300 hover:text-white hover:border-neonPurple hover:scale-110 transition-all shadow-md" title="X (Twitter)">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/satpathyyy._" target="_blank" class="w-10 h-10 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-gray-300 hover:text-white hover:border-neonPurple hover:scale-110 transition-all shadow-md" title="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                        <a href="Documents/Resume.pdf" target="_blank" class="px-6 py-2.5 rounded-xl bg-neonPurple text-white font-semibold hover:bg-purple-600 transition-all text-xs flex items-center gap-2 shadow-lg shadow-purple-900/30">
+                            <i class="fa-solid fa-file-arrow-down"></i> View Full Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE & INTERNSHIPS SECTION -->
+    <section id="experience" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+        <div class="mb-12">
+            <span class="text-neonPurple text-xs font-bold uppercase tracking-widest block mb-2">Career Path</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Experience & Internships</h2>
+        </div>
+        <div class="space-y-6">
+            <!-- Experience Item 1 -->
+            <div class="pro-card p-6 sm:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex items-start gap-4 sm:gap-6 flex-1">
+                    <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple shrink-0 mt-1 shadow-md">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h3 class="font-bold text-white text-lg sm:text-xl">Internship Program</h3>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-surface border border-surfaceBorder text-neonPurple">GauravGo Tech</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neonPurple font-semibold">GauravGo Games Tech. Pvt. Ltd.</p>
+                        <p class="text-xs text-gray-400 flex items-center gap-1.5"><i class="fa-regular fa-calendar-days"></i> 22/10/2025 to 04/05/2026</p>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed pt-1">
+                            Gained hands-on experience and mastered fundamental skills in <strong class="text-white">SERVER MANAGEMENT USING DOCKER</strong>.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-xs text-gray-400 lg:text-right shrink-0 border-t lg:border-t-0 pt-4 lg:pt-0 border-surfaceBorder flex lg:flex-col justify-between lg:justify-center items-center lg:items-end">
+                    <span class="block font-semibold text-white text-sm">Startup India Certified</span>
+                    <span class="text-neonPurple font-mono text-[11px] mt-0.5">CERT ID: 112605GT119</span>
+                </div>
+            </div>
+
+            <!-- Experience Item 2 -->
+            <div class="pro-card p-6 sm:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex items-start gap-4 sm:gap-6 flex-1">
+                    <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple shrink-0 mt-1 shadow-md">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h3 class="font-bold text-white text-lg sm:text-xl">Internship Trainee</h3>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-surface border border-surfaceBorder text-neonPurple">DRDO - PXE</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neonPurple font-semibold">Proof & Experimental Establishment, Ministry of Defence</p>
+                        <p class="text-xs text-gray-400 flex items-center gap-1.5"><i class="fa-regular fa-calendar-days"></i> 18/05/2026 to 17/06/2026</p>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed pt-1">
+                            Successfully completed internship training on <strong class="text-white">"SECURE OFFLINE FILE TRANSFER SYSTEM BETWEEN AIR-GAPPED NETWORK"</strong> under the guidance of Scientist-D Suman Mondal.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-xs text-gray-400 lg:text-right shrink-0 border-t lg:border-t-0 pt-4 lg:pt-0 border-surfaceBorder flex lg:flex-col justify-between lg:justify-center items-center lg:items-end">
+                    <span class="block font-semibold text-white text-sm">Chandipur, Balasore</span>
+                    <span class="text-gray-400 text-xs">Govt. of India</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 relative z-20">
+            <div>
+                <span class="text-neonPurple text-xs font-bold uppercase tracking-widest block mb-2">Expertise</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Technical Proficiency</h2>
+            </div>
+            <p class="text-gray-400 text-sm max-w-sm mt-2 md:mt-0">Languages, core concepts, and problem-solving methodologies I work with.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-python"></i></div>
+                <div><h3 class="font-bold text-white text-sm">Python</h3><p class="text-xs text-gray-400">Core & Data Logic</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-cube"></i></div>
+                <div><h3 class="font-bold text-white text-sm">OOPs Concept</h3><p class="text-xs text-gray-400">Design Principles</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-database"></i></div>
+                <div><h3 class="font-bold text-white text-sm">SQL & Databases</h3><p class="text-xs text-gray-400">Data Management</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-java"></i></div>
+                <div><h3 class="font-bold text-white text-sm">Core Java</h3><p class="text-xs text-gray-400">Basic Foundation</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-js"></i></div>
+                <div><h3 class="font-bold text-white text-sm">JavaScript</h3><p class="text-xs text-gray-400">Basic Knowledge</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-github"></i></div>
+                <div><h3 class="font-bold text-white text-sm">GitHub</h3><p class="text-xs text-gray-400">Version Control</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-diagram-project"></i></div>
+                <div><h3 class="font-bold text-white text-sm">SDLC</h3><p class="text-xs text-gray-400">Project Lifecycle</p></div>
+            </div>
+            <div class="pro-card p-6 rounded-2xl flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-xl bg-surface border border-surfaceBorder flex items-center justify-center text-neonPurple text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-brain"></i></div>
+                <div><h3 class="font-bold text-white text-sm">Logic Building</h3><p class="text-xs text-gray-400">Problem Solving</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKS / PROJECTS SECTION -->
+    <section id="works" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+                <span class="text-neonPurple text-xs font-bold uppercase tracking-widest block mb-2">Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Works</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
+                <button onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-neonPurple text-white transition-all cursor-pointer">All</button>
+                <button onclick="filterProjects('web')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-surface border border-surfaceBorder text-gray-300 hover:border-neonPurple transition-all cursor-pointer">Web Dev</button>
+                <button onclick="filterProjects('data')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-surface border border-surfaceBorder text-gray-300 hover:border-neonPurple transition-all cursor-pointer">Data / Python</button>
+            </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="pro-card rounded-2xl overflow-hidden flex flex-col project-item group" data-category="web">
+                <div class="h-52 bg-surface relative overflow-hidden border-b border-surfaceBorder">
+                    <img src="https://images.unsplash.com/photo-1558441719-670554690f9a?auto=format&fit=crop&w=800&q=80" alt="EV Charging Dashboard" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500">
+                    <span class="absolute top-4 right-4 text-[10px] font-bold px-2.5 py-1 rounded bg-obsidian/90 border border-surfaceBorder text-neonPurple uppercase">Web Dev</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neonPurple transition-colors">EV Charging Dashboard</h3>
+                        <p class="text-xs text-gray-400 mb-4 leading-relaxed">Full-stack web application built to monitor and manage electric vehicle charging ports in real-time.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-surfaceBorder">
+                        <span class="text-xs text-gray-400">HTML / CSS / JS</span>
+                        <button onclick="openModal('EV Charging Dashboard', 'Full-stack web application built to monitor, track, and manage electric vehicle charging ports in real-time. Features real-time session monitoring and interactive dashboards.', ['HTML', 'CSS', 'JavaScript'], '#', 'Web Dev')" class="text-neonPurple hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            Details <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="pro-card rounded-2xl overflow-hidden flex flex-col project-item group" data-category="web">
+                <div class="h-52 bg-surface relative overflow-hidden border-b border-surfaceBorder">
+                    <video class="project-video w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" poster="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" muted loop playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-code-animation-on-a-screen-40738-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute bottom-3 left-3 bg-obsidian/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-semibold text-gray-300 border border-surfaceBorder flex items-center gap-1.5 pointer-events-none">
+                        <i class="fa-solid fa-play text-neonPurple text-[8px] video-icon"></i> Hover to Preview
+                    </div>
+                    <span class="absolute top-4 right-4 text-[10px] font-bold px-2.5 py-1 rounded bg-obsidian/90 border border-surfaceBorder text-neonPurple uppercase">Web Dev</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neonPurple transition-colors">Hotel Automation Software</h3>
+                        <p class="text-xs text-gray-400 mb-4 leading-relaxed">Comprehensive management platform designed to automate guest bookings, invoicing, and facility control workflows.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-surfaceBorder">
+                        <span class="text-xs text-gray-400">Python / SQL</span>
+                        <button onclick="openModal('Hotel Automation Software', 'Comprehensive management platform designed to automate guest room bookings, record management, and facility workflows with an integrated DFD architecture.', ['Python', 'SQL', 'Databases'], '#', 'Web Dev')" class="text-neonPurple hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            Details <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="pro-card rounded-2xl overflow-hidden flex flex-col project-item group" data-category="data">
+                <div class="h-52 bg-surface relative overflow-hidden border-b border-surfaceBorder">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data Analysis Toolkit" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500">
+                    <span class="absolute top-4 right-4 text-[10px] font-bold px-2.5 py-1 rounded bg-obsidian/90 border border-surfaceBorder text-neonPurple uppercase">Data / Python</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-neonPurple transition-colors">Data Analysis Toolkit</h3>
+                        <p class="text-xs text-gray-400 mb-4 leading-relaxed">Advanced analytics scripts designed to clean, transform, and visualize large structured datasets for fast decision-making.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-surfaceBorder">
+                        <span class="text-xs text-gray-400">Python / Pandas</span>
+                        <button onclick="openModal('Data Analysis Toolkit', 'Advanced analytics scripts designed to clean, transform, and visualize large structured datasets using Python and data science frameworks.', ['Python', 'Pandas', 'Data Viz'], '#', 'Data / Python')" class="text-neonPurple hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            Details <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES GALLERY SECTION -->
+    <section id="certificates" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+        <div class="mb-12">
+            <span class="text-neonPurple text-xs font-bold uppercase tracking-widest block mb-2">Accreditations</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Certificates & Licenses</h2>
+            <p class="text-gray-400 text-xs sm:text-sm mt-2">Click any certificate card to view the official verified document in full screen.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('Python Certification', 'Issued by GUVI Geek Networks • June 24, 2024', 'All Certificates - png File/Python - Certification.png')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/Guvi_Python.png" alt="Python Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">Python</h3><p class="text-xs text-neonPurple">GUVI Geek Networks • June 24, 2024</p></div>
+            </div>
+
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('Programming using Java', 'Issued by Infosys Springboard • August 25, 2024', 'All Certificates - png File/Java-Infosys.jpg')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/Infosys_Java.jpg" alt="Java Infosys Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">Programming using Java</h3><p class="text-xs text-neonPurple">Infosys Springboard • August 25, 2024</p></div>
+            </div>
+
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('Introduction to Cybersecurity', 'Issued by Cisco Networking Academy • September 23, 2024', 'All Certificates - png File/Introduction_to_Cybersecurity_Badge.jpg')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/Cisco_Cybersecurity.jpg" alt="Cisco Cybersecurity Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">Introduction to Cybersecurity</h3><p class="text-xs text-neonPurple">Cisco Networking Academy • September 23, 2024</p></div>
+            </div>
+
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('Agile Project Management', 'Issued by HP LIFE / HP Foundation • October 2, 2024', 'All Certificates - png File/HP_Life_Agile_Project_Managment.jpg')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/Hp_Agile.jpg" alt="HP Agile Project Management Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">Agile Project Management</h3><p class="text-xs text-neonPurple">HP LIFE • October 2, 2024</p></div>
+            </div>
+
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('SQL: A Practical Introduction for Querying Databases', 'Issued by IBM / Coursera • October 20, 2024', 'All Certificates - png File/IBM-SQL.jpg')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/IBM_Sql.jpg" alt="IBM SQL Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">SQL: A Practical Introduction</h3><p class="text-xs text-neonPurple">IBM (Coursera) • October 20, 2024</p></div>
+            </div>
+
+            <div class="pro-card rounded-2xl overflow-hidden group cursor-pointer flex flex-col justify-between" onclick="openCertModal('Basics of Python', 'Issued by UniAthena in partnership with Cambridge International Qualifications, UK • August 26, 2024', 'All Certificates - png File/Basics Of Python.jpg')">
+                <div class="h-56 bg-[#0e0e16] p-4 relative overflow-hidden border-b border-surfaceBorder flex items-center justify-center">
+                    <img src="Certificates/CiQ_Python.jpg" alt="Basics of Python Certificate" class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-3 right-3 bg-obsidian/90 border border-surfaceBorder px-3 py-1 rounded-lg text-xs font-semibold text-neonPurple opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg"><i class="fa-solid fa-expand"></i> Zoom</div>
+                </div>
+                <div class="p-5"><h3 class="font-bold text-white text-sm mb-1">Basics of Python</h3><p class="text-xs text-neonPurple">UniAthena / Cambridge CIQ • August 26, 2024</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 max-w-3xl mx-auto relative z-10">
+        <div class="pro-card p-8 sm:p-12 rounded-3xl">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Let's Connect</h2>
+                <p class="text-gray-400 text-xs sm:text-sm">Have an opportunity or inquiry? Send a direct transmission.</p>
+            </div>
+            
+            <form class="space-y-4" onsubmit="verifyAndSendToWhatsApp(event)">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Name</label>
+                        <input type="text" id="wa-name" required class="w-full bg-obsidian border border-surfaceBorder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neonPurple transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Email</label>
+                        <input type="email" id="wa-email" required class="w-full bg-obsidian border border-surfaceBorder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neonPurple transition-colors">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Message</label>
+                    <textarea rows="4" id="wa-msg" required style="font-family: 'Enriqueta', serif;" class="w-full bg-obsidian border border-surfaceBorder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neonPurple transition-colors"></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl bg-neonPurple text-white font-semibold hover:bg-purple-600 transition-all shadow-lg shadow-purple-900/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Send via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PROJECT DETAILS MODAL POPUP -->
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-md hidden p-4">
+        <div class="pro-card max-w-xl w-full p-6 sm:p-8 rounded-3xl relative border border-neonPurple/40 shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white w-8 h-8 rounded-full bg-surface border border-surfaceBorder flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="text-[10px] font-bold px-2.5 py-1 rounded bg-obsidian border border-surfaceBorder text-neonPurple uppercase mb-3 inline-block"></span>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-3"></h3>
+            <p id="modal-description" class="text-sm text-gray-300 leading-relaxed mb-6"></p>
+            <div class="mb-6">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Technologies Used</h4>
+                <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex items-center gap-4 pt-4 border-t border-surfaceBorder">
+                <a id="modal-link" href="#" target="_blank" class="px-6 py-2.5 rounded-xl bg-neonPurple text-white font-semibold hover:bg-purple-600 transition-all text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Repository / Live Demo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE LIGHTBOX ZOOM MODAL -->
+    <div id="cert-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian/95 backdrop-blur-md hidden p-4">
+        <div class="max-w-4xl w-full relative">
+            <div class="pro-card p-4 sm:p-6 rounded-3xl overflow-hidden border border-neonPurple/50 relative shadow-2xl">
+                <button onclick="closeCertModal()" class="absolute top-4 right-4 z-30 text-gray-300 hover:text-white w-10 h-10 rounded-full bg-surface border border-surfaceBorder flex items-center justify-center transition-colors shadow-xl cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="mt-8 sm:mt-2 flex items-center justify-center">
+                    <img id="cert-modal-img" src="" alt="Certificate Zoom" class="w-full max-h-[70vh] object-contain rounded-xl">
+                </div>
+                <div class="pt-4 text-center border-t border-surfaceBorder mt-4">
+                    <h3 id="cert-modal-title" class="text-base sm:text-lg font-bold text-white mb-1"></h3>
+                    <p id="cert-modal-subtitle" class="text-xs text-neonPurple"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-surfaceBorder text-center text-xs text-gray-500 relative z-10">
+        <p>&copy; 2026 Tushar. All rights reserved.</p>
+    </footer>
+
+    <!-- Link External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Interactive Canvas Styling */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Professional Glass Cards with Hover Glow */
+.pro-card {
+    background: rgba(18, 18, 28, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(39, 39, 61, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pro-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.6);
+    box-shadow: 0 12px 40px -10px rgba(168, 85, 247, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #27273d; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a855f7; }
